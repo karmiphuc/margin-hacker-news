@@ -40,6 +40,7 @@ test('release command stops without evidence when an install fails', async()=>{
   mkdirSync(join(dir,'scripts','lib'),{recursive:true});mkdirSync(bin);
   try {
     copyFileSync(resolve('scripts/release-check.mjs'),join(dir,'scripts','release-check.mjs'));
+    copyFileSync(resolve('scripts/package-release.py'),join(dir,'scripts','package-release.py'));
     copyFileSync(resolve('scripts/lib/release-evidence.mjs'),join(dir,'scripts','lib','release-evidence.mjs'));
     writeFileSync(join(bin,'npm'),'#!/bin/sh\nexit 3\n',{mode:0o755});
     const git=(...args)=>execFileSync('git',args,{cwd:dir,stdio:'ignore'});
@@ -67,6 +68,7 @@ test('release command produces artifact-bound evidence and rejects changed artif
   mkdirSync(join(dir,'scripts','lib'),{recursive:true});mkdirSync(join(dir,'.openai'));mkdirSync(join(dir,'updater','.openai'),{recursive:true});mkdirSync(bin);
   try {
     copyFileSync(resolve('scripts/release-check.mjs'),join(dir,'scripts','release-check.mjs'));
+    copyFileSync(resolve('scripts/package-release.py'),join(dir,'scripts','package-release.py'));
     copyFileSync(resolve('scripts/lib/release-evidence.mjs'),join(dir,'scripts','lib','release-evidence.mjs'));
     writeFileSync(join(dir,'.gitignore'),'dist/\nnode_modules/\n');
     writeFileSync(join(dir,'.openai','hosting.json'),'{}');writeFileSync(join(dir,'updater','.openai','hosting.json'),'{}');

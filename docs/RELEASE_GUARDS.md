@@ -23,3 +23,5 @@ GitHub commit `861fadd30b74f2347834a9cc7b1e744eb313a2db` passed 54 reader/toolin
 ## Watchdog regression review
 
 The watchdog now honors DTSTART, permits in-progress work only within the two-hour grace period, rejects unsupported recurrence rules/timezones and off-schedule run timestamps, and distinguishes stale retry output from current failures. Five additional regression tests cover these cases. The anonymous production job supports manual workflow dispatch so its actual GitHub runner path can be exercised without waiting for cron. Scheduled task cross-checks are agent-executed runbook instructions, not host-enforced monitoring; a completed task record does not prove an independent backup or notification receipt.
+
+Packaging uses the installed Python 3 standard library for deterministic USTAR/gzip on macOS and Linux. It includes only the two expected regular files, normalizes ownership/mode/timestamps, and rejects symlinks. The same evidence, artifact hashes and release checks still apply.
