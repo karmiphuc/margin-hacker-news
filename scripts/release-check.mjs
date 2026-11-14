@@ -36,6 +36,7 @@ run('reader-tests','npm',['test']);
 run('updater-tests','npm',['test'],resolve(root,'updater'));
 run('offline-browser','node',['scripts/qa-offline.cjs']);
 run('upgrade-browser','node',['scripts/qa-upgrade.cjs']);
+run('sync-browser','node',['scripts/qa-sync.cjs']);
 run('recovery-drill','node',['scripts/qa-recovery.mjs']);
 if (cleanCommit(root) !== commit) throw Error('Source changed during validation');
 const finalHashes = fileHashes(root);

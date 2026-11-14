@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 
-export const requiredChecks = ['reader-install','updater-install','reader-build','updater-build','reader-package','updater-package','reader-tests','updater-tests','offline-browser','upgrade-browser','recovery-drill'];
+export const requiredChecks = ['reader-install','updater-install','reader-build','updater-build','reader-package','updater-package','reader-tests','updater-tests','offline-browser','upgrade-browser','sync-browser','recovery-drill'];
 export const artifacts = ['.openai/hosting.json','dist/server/index.js','dist/.openai/hosting.json','dist/release.tar.gz','updater/.openai/hosting.json','updater/dist/server/index.js','updater/dist/.openai/hosting.json','updater/dist/release.tar.gz'];
 export function fileHashes(root) {
   return Object.fromEntries(artifacts.map(path => [path, createHash('sha256').update(readFileSync(`${root}/${path}`)).digest('hex')]));
