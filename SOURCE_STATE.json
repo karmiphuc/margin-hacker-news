@@ -1,7 +1,7 @@
 {
   "backed_up_at": "2026-10-27T00:44:10Z",
   "reader": {
-    "source_commit": "656e5752bf6b0d8fd39f83ceab5f81788acbb391",
+    "source_commit": "86d1f7c8ce725b303aa426f018f40fbd2001fc70",
     "site_project_id": "appgprj_6add6b2bd5148191bee564f2d750cc9f",
     "url": "https://hn-pocket-archive.karmi-nguyen.chatgpt.site",
     "r2_binding": "BUCKET",
@@ -64,8 +64,8 @@
     "physical_ios": "Requires actual iPhone/iPad Home Screen and airplane-mode check; checklist in app"
   },
   "source_mirror": {
-    "method": "Native pre-push mirror plus commit-bound release validation and scheduled drift check",
-    "reader_commit": "656e5752bf6b0d8fd39f83ceab5f81788acbb391",
+    "method": "Native source pre-push hook plus scheduled drift check",
+    "reader_commit": "86d1f7c8ce725b303aa426f018f40fbd2001fc70",
     "updater_commit": "0689afcef044cbbf6c9bbfb380d3037f798e4eb2",
     "hooks_installed_and_exercised": true,
     "drift_check_automation_id": "Automation_c36647ce6c088191bcad7fcc89919c8c"

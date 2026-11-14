@@ -1,3 +1,4 @@
+import {syncRoute} from './sync.js';
 import {health,saveOperations} from './operations.js';
 import {authRoute,authorized} from './auth.js';
 import loginPage from '../public/login.html';
@@ -17,6 +18,7 @@ export default {async fetch(request,env){try{const u=new URL(request.url),p=u.pa
 const auth=await authRoute(request,env);if(auth)return auth;
 const protectedPath=p.startsWith('/api/')||p==='/'||p==='/index.html';const allowed=protectedPath?await authorized(request,env):false;if(p.startsWith('/api/')&&!allowed)return json({error:'Sign in to Margin to continue.'},401);
 
+if(p==='/api/personal-sync')return syncRoute(request,env);
 if(p==='/api/health'&&request.method==='GET')return json(await health(env.BUCKET));
 if(p==='/api/operations'&&request.method==='POST')return saveOperations(request,env);
 if(p==='/api/snapshots'&&request.method==='GET')return json(await listSnapshots(env.BUCKET));
